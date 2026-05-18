@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Francis Mikhail Daray</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #08080d;
+    --paper: #eceaf2;
+    --cream: #dddbe6;
+    --red: #c0192c;
+    --red-bright: #e8213a;
+    --red-dim: #7a0f1a;
+    --red-glow: rgba(192,25,44,0.18);
+    --rust: #e84545;
+    --slate: #161622;
+    --mist: #7a7a9a;
+    --white: #f8f7fc;
+    /* legacy aliases so old refs still work */
+    --gold: #c0192c;
+    --gold-light: #e8213a;
+    --sage: #2a1a2e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--ink);
+    color: var(--paper);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--red);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: transform 0.1s, width 0.2s, height 0.2s;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid var(--red);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: transform 0.15s ease, width 0.3s, height 0.3s, opacity 0.3s;
+    opacity: 0.6;
+  }
+
+  /* PAGE SYSTEM */
+  .page { display: none; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ═══════════════════════════════════════════
+     LANDING PAGE
+  ═══════════════════════════════════════════ */
+  #page-home {
+    min-height: 100vh;
+    position: relative;
+    background: var(--ink);
+    overflow: hidden;
+  }
+
+  .home-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(192,25,44,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 80% at 20% 80%, rgba(232,33,58,0.07) 0%, transparent 50%),
+      linear-gradient(160deg, #08080d 0%, #120810 50%, #08080d 100%);
+  }
+
+  .home-grid-overlay {
+    position: absolute; inset: 0;
+    background-image: 
+      linear-gradient(rgba(192,25,44,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(192,25,44,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .home-noise {
+    position: absolute; inset: 0;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+  }
+
+  .home-lines {
+    position: absolute; inset: 0; overflow: hidden;
+  }
+  .home-lines::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: 60%;
+    width: 1px; height: 200%;
+    background: linear-gradient(to bottom, transparent, rgba(192,25,44,0.35) 30%, rgba(192,25,44,0.15) 70%, transparent);
+    transform: rotate(-8deg);
+  }
+  .home-scanline {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--red), transparent);
+    animation: scanDown 6s linear infinite;
+    opacity: 0.3;
+    z-index: 2;
+  }
+  @keyframes scanDown {
+    0% { top: 0; }
+    100% { top: 100%; }
+  }
+  .home-lines::after {
+    content: '';
+    position: absolute;
+    top: -50%; left: 62%;
+    width: 1px; height: 200%;
+    background: linear-gradient(to bottom, transparent, rgba(192,25,44,0.1) 40%, transparent);
+    transform: rotate(-8deg);
+  }
+
+  .home-content {
+    position: relative; z-index: 2;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 7rem 8vw 4rem;
+    gap: 4rem;
+  }
+
+  .home-left { padding-top: 0; }
+
+  .home-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .home-eyebrow::before {
+    content: '';
+    display: block;
+    width: 40px; height: 1px;
+    background: var(--red);
+  }
+
+  .home-name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    color: var(--paper);
+    margin-bottom: 1.2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .home-name em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .home-tagline {
+    font-size: 0.95rem;
+    color: var(--mist);
+    line-height: 1.7;
+    max-width: 440px;
+    margin-bottom: 1.8rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .home-nav-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+    max-width: 460px;
+  }
+
+  .nav-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(192,25,44,0.2);
+    border-radius: 4px;
+    padding: 1rem 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .nav-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(192,25,44,0.1), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .nav-card:hover { border-color: var(--red); transform: translateY(-2px); }
+  .nav-card:hover::before { opacity: 1; }
+
+  .nav-card-icon {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+  .nav-card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--paper);
+    margin-bottom: 0.2rem;
+  }
+  .nav-card-sub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--mist);
+    letter-spacing: 0.1em;
+  }
+
+  .home-right {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    animation: fadeIn 1.2s 0.5s forwards;
+    align-self: center;
+  }
+
+  .photo-frame {
+    position: relative;
+    width: 300px;
+    height: 380px;
+  }
+  .photo-frame::before {
+    content: '';
+    position: absolute;
+    top: -16px; left: -16px;
+    width: 100%; height: 100%;
+    border: 1px solid rgba(192,25,44,0.4);
+    border-radius: 2px;
+    z-index: 0;
+    box-shadow: 0 0 40px rgba(192,25,44,0.15);
+  }
+  .photo-frame::after {
+    content: 'FRANCIS M. DARAY';
+    position: absolute;
+    bottom: -40px; left: 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    opacity: 0.7;
+  }
+
+  .photo-frame img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 2px;
+    position: relative;
+    z-index: 1;
+    filter: sepia(15%) contrast(1.05);
+  }
+
+  .photo-badge {
+    position: absolute;
+    bottom: -20px; right: -20px;
+    background: var(--red);
+    color: var(--ink);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 0.8rem 1rem;
+    z-index: 3;
+    line-height: 1.4;
+  }
+
+  .home-scroll-hint {
+    position: fixed;
+    bottom: 2rem; left: 8vw;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    color: var(--mist);
+    opacity: 0;
+    animation: fadeIn 1s 1.5s forwards;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .home-scroll-hint::after {
+    content: '';
+    display: block;
+    width: 30px; height: 1px;
+    background: var(--red);
+    animation: expandWidth 2s 2s infinite;
+  }
+
+  /* ═══════════════════════════════════════════
+     ABOUT PAGE
+  ═══════════════════════════════════════════ */
+  #page-about { background: var(--paper); color: var(--ink); }
+
+  .about-hero {
+    height: 60vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    padding: 4rem 8vw;
+    padding-top: 5rem;
+  }
+  .about-hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(10,10,15,0.5), rgba(10,10,15,0.85));
+    z-index: 1;
+  }
+  .about-hero-img {
+    position: absolute; inset: 0;
+    background: url('https://live.staticflickr.com/3461/3296861340_edfe5bd9f7_b.jpg') center/cover;
+    filter: sepia(20%) brightness(0.6) hue-rotate(320deg) saturate(1.3);
+  }
+  .about-hero-content {
+    position: relative; z-index: 2;
+    max-width: 700px;
+  }
+  .about-hero-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .about-hero-label::before {
+    content: '01';
+    opacity: 0.5;
+  }
+  .about-hero-h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  .about-body {
+    padding: 5rem 8vw;
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 5rem;
+    background: #f0eef8;
+    align-items: start;
+  }
+
+  .about-sidebar { position: static; align-self: start; }
+
+  .about-photo-wrap {
+    position: relative;
+    margin-bottom: 2rem;
+  }
+  .about-photo-wrap img {
+    width: 100%;
+    max-width: 300px;
+    height: 360px;
+    object-fit: cover;
+    object-position: center top;
+    filter: sepia(5%) contrast(1.05);
+    display: block;
+  }
+  .about-photo-wrap::after {
+    content: '';
+    position: absolute;
+    bottom: -12px; right: -12px;
+    width: 60%; height: 60%;
+    border-right: 2px solid var(--red);
+    border-bottom: 2px solid var(--red);
+    pointer-events: none;
+  }
+
+  .about-facts { margin-top: 1rem; }
+  .about-fact { 
+    display: flex; 
+    justify-content: space-between;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid rgba(192,25,44,0.1);
+    font-size: 0.85rem;
+  }
+  .about-fact-label { 
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--mist);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .about-fact-val { 
+    font-weight: 500;
+    color: var(--ink);
+    text-align: right;
+  }
+
+  .about-text h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+  }
+  .about-text h2 em { 
+    font-style: italic; 
+    color: var(--red);
+  }
+  .about-text p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #2a2a3a;
+    margin-bottom: 1.5rem;
+  }
+  .about-pull-quote {
+    margin: 2.5rem 0;
+    padding: 1.5rem 2rem;
+    border-left: 3px solid var(--red);
+    background: rgba(192,25,44,0.05);
+    font-family: 'Syne', sans-serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  .travel-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .travel-img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    filter: sepia(10%);
+    transition: filter 0.3s, transform 0.3s;
+  }
+  .travel-img:hover { filter: none; transform: scale(1.02); }
+
+  /* ═══════════════════════════════════════════
+     CAREER PAGE
+  ═══════════════════════════════════════════ */
+  #page-career { background: var(--ink); }
+
+  .career-hero {
+    height: 50vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    padding: 4rem 8vw;
+    padding-top: 5rem;
+  }
+  .career-hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      linear-gradient(to bottom, rgba(10,10,15,0.3), rgba(10,10,15,0.95)),
+      url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1400&q=80') center/cover;
+  }
+  .career-hero-label {
+    position: relative; z-index: 2;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .career-hero-label::before { content: '02'; opacity: 0.5; }
+  .career-hero-h1 {
+    position: relative; z-index: 2;
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1;
+  }
+  .career-hero-content { position: relative; z-index: 2; }
+
+  .timeline {
+    padding: 6rem 8vw;
+    position: relative;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 0; left: calc(8vw + 24px);
+    width: 1px; height: 100%;
+    background: linear-gradient(to bottom, transparent, rgba(192,25,44,0.4) 10%, rgba(192,25,44,0.4) 90%, transparent);
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 2rem;
+    margin-bottom: 5rem;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.6s ease;
+  }
+  .timeline-item.visible { opacity: 1; transform: translateX(0); }
+
+  .timeline-dot {
+    width: 12px; height: 12px;
+    background: var(--red);
+    border-radius: 50%;
+    margin-top: 0.4rem;
+    position: relative;
+    flex-shrink: 0;
+    align-self: start;
+    margin-left: 18px;
+  }
+  .timeline-dot::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    width: 28px; height: 28px;
+    border: 1px solid rgba(192,25,44,0.3);
+    border-radius: 50%;
+  }
+
+  .timeline-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: border-color 0.3s, box-shadow 0.3s;
+    border-radius: 4px;
+    padding: 2rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .timeline-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--red);
+  }
+  .timeline-card:hover { border-color: rgba(192,25,44,0.3); box-shadow: 0 0 30px rgba(192,25,44,0.07); }
+
+  .timeline-date {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .timeline-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--paper);
+    margin-bottom: 0.3rem;
+  }
+  .timeline-company {
+    font-size: 0.85rem;
+    color: var(--mist);
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+  .timeline-body {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.7);
+    margin-bottom: 1.5rem;
+  }
+  .timeline-lesson {
+    background: rgba(192,25,44,0.07);
+    border-left: 2px solid var(--red);
+    padding: 1rem 1.2rem;
+    margin-top: 1rem;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--red-bright);
+  }
+  .timeline-lesson strong {
+    display: block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    font-style: normal;
+    margin-bottom: 0.3rem;
+    opacity: 0.7;
+  }
+  .tag-row {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+    margin-top: 1.2rem;
+  }
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid rgba(192,25,44,0.3);
+    color: var(--mist);
+    border-radius: 2px;
+  }
+
+  .award-banner {
+    background: linear-gradient(135deg, rgba(192,25,44,0.15), rgba(192,25,44,0.05));
+    border: 1px solid rgba(192,25,44,0.35);
+    padding: 1rem 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+    margin-top: 1rem;
+    border-radius: 2px;
+  }
+  .award-icon { font-size: 1.5rem; }
+  .award-text {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--red-bright);
+    line-height: 1.5;
+  }
+
+  /* ═══════════════════════════════════════════
+     SKILLS PAGE
+  ═══════════════════════════════════════════ */
+  #page-skills { background: #0e0e18; }
+
+  .skills-hero {
+    padding: 8rem 8vw 4rem;
+    padding-top: 9rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .skills-hero::before {
+    content: 'SKILLS';
+    position: absolute;
+    top: 50%; left: 8vw;
+    transform: translateY(-50%);
+    font-family: 'Syne', sans-serif;
+    font-size: 15vw;
+    font-weight: 900;
+    color: rgba(192,25,44,0.06);
+    letter-spacing: -0.05em;
+    pointer-events: none;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .skills-hero-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .skills-hero-label::before { content: '03'; opacity: 0.5; }
+  .skills-hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 900;
+    color: var(--paper);
+    position: relative;
+  }
+
+  .skills-grid {
+    padding: 4rem 8vw 6rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .skill-cluster {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 2rem;
+    border-radius: 4px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .skill-cluster:hover { border-color: rgba(192,25,44,0.4); transform: translateY(-4px); box-shadow: 0 0 20px rgba(192,25,44,0.08); }
+
+  .skill-cluster-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+  .skill-cluster-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--paper);
+    margin-bottom: 1rem;
+  }
+  .skill-list { list-style: none; }
+  .skill-list li {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--mist);
+    padding: 0.35rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    letter-spacing: 0.05em;
+  }
+  .skill-list li:last-child { border: none; }
+
+  .cert-strip {
+    background: rgba(192,25,44,0.06);
+    padding: 4rem 8vw;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .cert-card {
+    border: 1px solid rgba(192,25,44,0.25);
+    padding: 1.5rem;
+    border-radius: 4px;
+  }
+  .cert-icon { font-size: 2rem; margin-bottom: 0.8rem; display: block; }
+  .cert-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    color: var(--paper);
+    margin-bottom: 0.3rem;
+  }
+  .cert-org {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+
+  /* ═══════════════════════════════════════════
+     PROJECTS PAGE
+  ═══════════════════════════════════════════ */
+  #page-projects { background: #0e0e18; color: var(--paper); }
+
+  .projects-hero {
+    padding: 9rem 8vw 4rem;
+    background: #08080d;
+  }
+  .projects-hero-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .projects-hero-label::before { content: '04'; opacity: 0.5; }
+  .projects-hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 900;
+    color: var(--paper);
+  }
+
+  .projects-body { padding: 5rem 8vw; background: #0e0e18; }
+
+  .project-feature {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 5rem;
+    margin-bottom: 6rem;
+    align-items: center;
+  }
+  .project-feature.reverse { direction: rtl; }
+  .project-feature.reverse > * { direction: ltr; }
+
+  .project-screen {
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.2);
+  }
+  .project-screen-header {
+    background: #1e1e2e;
+    padding: 0.6rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot.red { background: #ff5f57; }
+  .dot.yellow { background: #ffbd2e; }
+  .dot.green { background: #28ca41; }
+  .url-bar {
+    flex: 1;
+    background: rgba(255,255,255,0.08);
+    border-radius: 3px;
+    padding: 0.2rem 0.8rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.5);
+    margin: 0 1rem;
+  }
+  .project-screen-body {
+    background: #f8f6f0;
+    min-height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    color: #666;
+    padding: 2rem;
+    text-align: center;
+  }
+  .project-screen-body.shopify-preview {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    color: var(--gold);
+    flex-direction: column;
+    gap: 1rem;
+    min-height: 300px;
+  }
+  .shopify-logo { font-size: 2.5rem; }
+  .shopify-tagline {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.6);
+  }
+  .shopify-cta {
+    background: var(--red);
+    color: #fff;
+    border: none;
+    padding: 0.7rem 2rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    border-radius: 2px;
+    margin-top: 0.5rem;
+  }
+
+  .project-info { }
+  .project-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 4rem;
+    font-weight: 700;
+    color: rgba(192,25,44,0.15);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .project-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--paper);
+    margin-bottom: 0.5rem;
+  }
+  .project-type {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .project-type::before { content: '●'; font-size: 0.4rem; }
+  .project-desc {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: rgba(236,234,242,0.65);
+    margin-bottom: 1.5rem;
+  }
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--paper);
+    text-decoration: none;
+    border-bottom: 1px solid var(--red);
+    padding-bottom: 0.2rem;
+    transition: color 0.2s;
+  }
+  .project-link:hover { color: var(--red); }
+
+  /* ═══════════════════════════════════════════
+     CONTACT PAGE
+  ═══════════════════════════════════════════ */
+  #page-contact { background: var(--ink); min-height: 100vh; }
+
+  .contact-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+  }
+  .contact-left {
+    padding: 9rem 6vw 6rem;
+    background: rgba(255,255,255,0.02);
+    border-right: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .contact-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .contact-label::before { content: '05'; opacity: 0.5; }
+  .contact-h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 900;
+    color: var(--paper);
+    line-height: 1.1;
+    margin-bottom: 2rem;
+  }
+  .contact-h1 em { font-style: italic; color: var(--gold); }
+  .contact-desc {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--mist);
+    margin-bottom: 3rem;
+    max-width: 400px;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link-item {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 1.2rem 1.5rem;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .contact-link-item:hover { border-color: var(--red); background: rgba(192,25,44,0.06); }
+  .contact-link-icon { font-size: 1.3rem; width: 2rem; text-align: center; }
+  .contact-link-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--mist);
+    display: block;
+    margin-bottom: 0.15rem;
+  }
+  .contact-link-val {
+    font-size: 0.95rem;
+    color: var(--paper);
+  }
+  .contact-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-right::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 60% 60% at 50% 50%, rgba(192,25,44,0.12), transparent),
+      linear-gradient(160deg, #0d1117, #111820);
+  }
+  .contact-portrait {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 400px;
+  }
+  .contact-portrait img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    object-position: center 20%;
+    filter: sepia(15%) contrast(1.1);
+    display: block;
+  }
+  .contact-portrait::before {
+    content: '';
+    position: absolute;
+    top: -16px; right: -16px;
+    width: 100%; height: 100%;
+    border: 1px solid rgba(192,25,44,0.25);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  /* ═══════════════════════════════════════════
+     NAV BAR (persistent)
+  ═══════════════════════════════════════════ */
+  .site-nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1rem 8vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.4s;
+    background: rgba(8,8,13,0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(192,25,44,0.15);
+  }
+  .site-nav.scrolled { background: rgba(10,10,15,0.95); backdrop-filter: blur(10px); }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--paper);
+    cursor: pointer;
+    letter-spacing: 0.05em;
+  }
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  .nav-link {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--mist);
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+  .nav-link:hover, .nav-link.active { color: var(--gold); }
+  .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+  /* BACK BUTTON */
+  .back-btn {
+    position: fixed;
+    bottom: 2rem; right: 2rem;
+    z-index: 50;
+    background: var(--red);
+    color: #fff;
+    border: none;
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(192,25,44,0.4);
+    transition: transform 0.2s;
+  }
+  .back-btn:hover { transform: scale(1.1); }
+  .back-btn.visible { display: flex; }
+
+  /* ═══════════════════════════════════════════
+     ANIMATIONS
+  ═══════════════════════════════════════════ */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes expandWidth {
+    0%, 100% { width: 20px; opacity: 0.5; }
+    50% { width: 50px; opacity: 1; }
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  /* PAGE TRANSITIONS */
+  .page { animation: pageFadeIn 0.5s ease forwards; }
+  @keyframes pageFadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .home-content { grid-template-columns: 1fr; }
+    .home-right { display: none; }
+    .about-body { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .cert-strip { grid-template-columns: 1fr; }
+    .project-feature { grid-template-columns: 1fr; }
+    .project-feature.reverse { direction: ltr; }
+    .contact-wrap { grid-template-columns: 1fr; }
+    .contact-right { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- SITE NAV -->
+<nav class="site-nav" id="site-nav">
+  <div class="nav-logo" onclick="showPage('home')">F<span>.</span>Daray</div>
+  <div class="nav-links">
+    <span class="nav-link" onclick="showPage('about')">About</span>
+    <span class="nav-link" onclick="showPage('career')">Career</span>
+    <span class="nav-link" onclick="showPage('skills')">Skills</span>
+    <span class="nav-link" onclick="showPage('projects')">Projects</span>
+    <span class="nav-link" onclick="showPage('contact')">Contact</span>
+  </div>
+</nav>
+
+<!-- BACK BUTTON -->
+<button class="back-btn" id="back-btn" onclick="showPage('home')">←</button>
+
+<!-- ════════════════════════════════════════════
+     PAGE: HOME
+════════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+  <div class="home-bg"></div>
+  <div class="home-noise"></div>
+  <div class="home-grid-overlay"></div>
+  <div class="home-scanline"></div>
+  <div class="home-lines"></div>
+
+  <div class="home-content">
+    <div class="home-left">
+      <div class="home-eyebrow">Technical Leader · Developer · Scrum Master</div>
+      <h1 class="home-name">Francis<br><em>Mikhail</em><br>Daray</h1>
+      <p class="home-tagline">
+        15 years of turning caffeine into code. From building reservations for Disney's Aulani Resort 
+        to leading offshore engineering teams — the journey never gets boring.
+      </p>
+      <div class="home-nav-grid">
+        <div class="nav-card" onclick="showPage('about')">
+          <span class="nav-card-icon">🧭</span>
+          <div class="nav-card-title">The Story</div>
+          <div class="nav-card-sub">Who I am</div>
+        </div>
+        <div class="nav-card" onclick="showPage('career')">
+          <span class="nav-card-icon">⚡</span>
+          <div class="nav-card-title">The Journey</div>
+          <div class="nav-card-sub">15 years of work</div>
+        </div>
+        <div class="nav-card" onclick="showPage('skills')">
+          <span class="nav-card-icon">🛠</span>
+          <div class="nav-card-title">The Arsenal</div>
+          <div class="nav-card-sub">Tech & tools</div>
+        </div>
+        <div class="nav-card" onclick="showPage('projects')">
+          <span class="nav-card-icon">🚀</span>
+          <div class="nav-card-title">The Work</div>
+          <div class="nav-card-sub">What I've built</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="home-right">
+      <div class="photo-frame">
+        <img id="hero-photo"
+             src="images/hero-photo.png"
+             alt="Francis Mikhail Daray" />
+        <div class="photo-badge">PSM I CERTIFIED<br>EMPLOYEE OF Q4 2024</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="home-scroll-hint">Explore the chapters</div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     PAGE: ABOUT
+════════════════════════════════════════════ -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <div class="about-hero-img"></div>
+    <div class="about-hero-bg"></div>
+    <div class="about-hero-content">
+      <div class="about-hero-label">About Me</div>
+      <h1 class="about-hero-h1">The Man<br>Behind the Code</h1>
+    </div>
+  </div>
+
+  <div class="about-body">
+    <div class="about-sidebar">
+      <div class="about-photo-wrap">
+        <img id="about-photo-relaxing" src="images/about-photo-relaxing.png"
+             alt="Francis relaxing" />
+      </div>
+      <div class="about-facts">
+        <div class="about-fact">
+          <span class="about-fact-label">Based In</span>
+          <span class="about-fact-val">Mandaluyong, PH</span>
+        </div>
+        <div class="about-fact">
+          <span class="about-fact-label">Experience</span>
+          <span class="about-fact-val">15 Years</span>
+        </div>
+        <div class="about-fact">
+          <span class="about-fact-label">Degree</span>
+          <span class="about-fact-val">B.S. Comp. Sci.</span>
+        </div>
+        <div class="about-fact">
+          <span class="about-fact-label">Alma Mater</span>
+          <span class="about-fact-val">Ateneo de Davao</span>
+        </div>
+        <div class="about-fact">
+          <span class="about-fact-label">Certified</span>
+          <span class="about-fact-val">PSM I · Scrum.org</span>
+        </div>
+        <div class="about-fact">
+          <span class="about-fact-label">Email</span>
+          <span class="about-fact-val">mikodaray@gmail.com</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-text">
+      <h2>A developer who <em>never stopped learning</em></h2>
+      <p>
+        I am Francis Mikhail Daray — a Technical Scrum Master, Senior Front-End Developer, 
+        and Shopify builder from Mandaluyong, Philippines. My career began in 2011 fresh from 
+        Ateneo de Davao University, where I graduated with a Computer Science degree and a hunger 
+        to build things that actually matter.
+      </p>
+      <p>
+        Over 15 years, I have worked on GIS government systems, SAP enterprise applications, 
+        mobile reservation platforms for Disney's Aulani Resort, insurance claim systems, and now — leading a 20+ 
+        person offshore Agile team serving a US healthcare staffing company. Every role taught 
+        me something the previous one didn't.
+      </p>
+      <div class="about-pull-quote">
+        "The best engineers aren't just coders — they're translators between what humans need 
+        and what machines can do."
+      </div>
+      <p>
+        I got my PSM I certification in 2018 and never looked back. Moving into Scrum mastery 
+        didn't mean leaving engineering — it meant adding a new dimension to it. I now sit at 
+        the intersection of technical depth and human leadership, which is exactly where I 
+        want to be.
+      </p>
+      <p>
+        Outside of work, I am a traveler at heart. Taiwan, mountain hammocks, rainy streets — 
+        I find that the best perspective shifts happen when you step away from the screen. 
+        That restlessness makes me a better engineer: always curious, always looking for 
+        what's around the next corner.
+      </p>
+      <p>
+        I also built and run <strong>catilacad.com</strong> — a custom Shopify storefront 
+        for startup digital products. It's my creative playground: pure Liquid, vanilla JS, 
+        and a love for e-commerce craft.
+      </p>
+      
+      <h2 style="margin-top:3rem;">Life Beyond <em>the Terminal</em></h2>
+      <p>
+        Some of my favorite moments have nothing to do with code. Here's proof that 
+        Francis Daray exists in the physical world too:
+      </p>
+      <div class="travel-grid">
+        <img class="travel-img" id="taiwan-img" src="images/taiwan-img.png"
+             alt="Taiwan trip" />
+        <img class="travel-img" id="team-img" src="images/team-img.png"
+             alt="Team photo 2015" />
+      </div>
+      <p style="margin-top:1rem; font-size:0.85rem; color:#888; font-style:italic;">
+        Left: Jiufen, Taiwan — rain, lanterns, and a yellow umbrella. &nbsp;
+        Right: The team, circa 2015. That pink shirt was a choice.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     PAGE: CAREER
+════════════════════════════════════════════ -->
+<div class="page" id="page-career">
+  <div class="career-hero">
+    <div class="career-hero-bg"></div>
+    <div class="career-hero-content">
+      <div class="career-hero-label">Career</div>
+      <h1 class="career-hero-h1">15 Years.<br>5 Companies.<br>One Direction.</h1>
+    </div>
+  </div>
+
+  <div class="timeline">
+
+    <div class="timeline-item" data-index="0">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="timeline-date">APR 2021 – PRESENT</div>
+        <div class="timeline-title">Technical Scrum Master / Technical Lead</div>
+        <div class="timeline-company">Myridius (formerly RCG Global Services) · Client: Jackson & Coker</div>
+        <div class="timeline-body">
+          This is where everything converged. Leading a 20+ person offshore Agile team for Zeus — 
+          a mission-critical Client/Provider Management System for one of the USA's largest 
+          healthcare staffing firms — meant wearing every hat simultaneously: architect, coach, 
+          facilitator, translator, and occasional firefighter.
+          <br><br>
+          I grew this team from three developers to over twenty, establishing the coding standards, 
+          PR review culture, and onboarding structure that made it possible to scale without 
+          chaos. In Q4 2024, I led the end-to-end delivery of the Expense Integration Module — 
+          a complex cross-system initiative that landed on time, bug-light, and earned me the 
+          Employee of the Quarter award. Three additional nominations followed — a quiet testament 
+          to what consistent delivery looks like.
+          <br><br>
+          Technically, I spearheaded the migration from AngularJS to Angular with TypeScript, 
+          the adoption of Azure Microservices with Dapr Runtime, and championed AI-assisted 
+          development using GitHub Copilot and Claude Code — cutting boilerplate time by ~40%.
+        </div>
+        <div class="award-banner">
+          <div class="award-icon">🏆</div>
+          <div class="award-text">EMPLOYEE OF THE QUARTER · Q4 2024<br>+ THREE ADDITIONAL NOMINATIONS</div>
+        </div>
+        <div class="timeline-lesson">
+          <strong>LESSON LEARNED</strong>
+          Leadership is not about being the smartest person in the room — it's about making the 
+          room smarter. Growing a team from 3 to 20 taught me that culture, documentation, and 
+          psychological safety are as important as any technical architecture decision.
+        </div>
+        <div class="tag-row">
+          <span class="tag">Angular</span><span class="tag">TypeScript</span>
+          <span class="tag">Azure Microservices</span><span class="tag">Dapr</span>
+          <span class="tag">Scrum</span><span class="tag">Azure DevOps</span>
+          <span class="tag">Claude Code</span><span class="tag">Docker</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-index="1">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="timeline-date">APR 2018 – APR 2021</div>
+        <div class="timeline-title">Scrum Master / .NET Developer</div>
+        <div class="timeline-company">Myridius · Clients: Great West Casualty · Insurity · Walt Disney</div>
+        <div class="timeline-body">
+          This chapter had three very different clients — and each one was a masterclass in 
+          adaptability. For <strong>Walt Disney's MOB booking platform</strong>, I built 
+          AngularJS SPA components and NodeJS web API modules under the kind of pressure 
+          that only comes when Mickey Mouse is technically your stakeholder.
+          <br><br>
+          For <strong>Great West Casualty / Insurity</strong>, I dove deep into enterprise 
+          insurance claims systems — building CMIS-based integrations, Oracle PL/SQL interfaces, 
+          and .NET web services. This is also where I earned my PSM I certification in 2018 
+          and formally stepped into Scrum facilitation, co-facilitating sprint ceremonies 
+          while still shipping code.
+          <br><br>
+          Wearing both hats — developer and Scrum Master simultaneously — was exhausting 
+          and exhilarating. It permanently changed how I think about software delivery.
+        </div>
+        <div class="timeline-lesson">
+          <strong>LESSON LEARNED</strong>
+          Working on Disney's Aulani Mobile Reservations taught me that guest experience is sacred — every interaction a family has booking their Hawaii vacation carries real emotional weight, and the software behind it has to be invisible and flawless. Insurance work taught me rigor. Scrum certification 
+          taught me that the best processes serve people, not the other way around.
+        </div>
+        <div class="tag-row">
+          <span class="tag">AngularJS</span><span class="tag">NodeJS</span>
+          <span class="tag">C#.NET</span><span class="tag">Oracle PL/SQL</span>
+          <span class="tag">PSM I</span><span class="tag">Scrum</span>
+          <span class="tag">MS SQL Server</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-index="2">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="timeline-date">JUN 2013 – SEP 2017</div>
+        <div class="timeline-title">Senior Developer / GIS Engineer</div>
+        <div class="timeline-company">Indra Philippines Inc. · Davao City</div>
+        <div class="timeline-body">
+          Four years of mapping the Philippines — literally. At Indra Philippines, I led 
+          system analysis, development, and testing for GIS-based enterprise applications 
+          used by government clients. Think digital maps, spatial data, batch processing 
+          pipelines, and C#.NET stitched together with GIS Mapguide API and AutoCAD Map 3D.
+          <br><br>
+          This role gave me something rare early in a career: real ownership. I wasn't 
+          maintaining someone else's code — I was designing it, building it, and 
+          defending it in front of enterprise clients. It taught me that production-quality 
+          code isn't about being clever; it's about being dependable at 2 AM when something 
+          breaks.
+        </div>
+        <div class="timeline-lesson">
+          <strong>LESSON LEARNED</strong>
+          GIS work is deeply humbling — you realize how much of the physical world needs 
+          reliable software to function. That sense of consequence made me a more careful 
+          engineer. It also introduced me to the pain of complex reporting systems, which 
+          is a rite of passage every developer deserves at least once.
+        </div>
+        <div class="tag-row">
+          <span class="tag">C#.NET</span><span class="tag">VB.NET</span>
+          <span class="tag">GIS Mapguide API</span><span class="tag">AutoCAD Map 3D</span>
+          <span class="tag">MS SQL Server</span><span class="tag">SSRS</span>
+          <span class="tag">Crystal Reports</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-index="3">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="timeline-date">APR 2011 – JUN 2013</div>
+        <div class="timeline-title">.NET SDK Developer / Technical Consultant</div>
+        <div class="timeline-company">SMITS Inc. · First Job</div>
+        <div class="timeline-body">
+          Every story has an origin. Mine started here — fresh out of Ateneo de Davao, 
+          armed with a Computer Science degree and a complete overestimation of how much 
+          I actually knew. SMITS Inc. corrected that quickly.
+          <br><br>
+          I developed SAP Business One complementary solutions in C#.NET and VB.NET, and 
+          conducted user training and developer workshops. The "Technical Consultant" title 
+          meant I was often the one explaining software to people who didn't want software 
+          explained to them — which turned out to be one of the most valuable skills I 
+          ever built.
+        </div>
+        <div class="timeline-lesson">
+          <strong>LESSON LEARNED</strong>
+          Your first job doesn't have to be glamorous — it has to be formative. SMITS 
+          taught me that software exists to serve people, that user training requires as 
+          much skill as development, and that humility is the prerequisite to growth. 
+          I'm grateful for every frustrating SAP crystal report.
+        </div>
+        <div class="tag-row">
+          <span class="tag">C#.NET</span><span class="tag">VB.NET</span>
+          <span class="tag">SAP B1 SDK</span><span class="tag">MS SQL Server</span>
+          <span class="tag">Crystal Reports</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     PAGE: SKILLS
+════════════════════════════════════════════ -->
+<div class="page" id="page-skills">
+  <div class="skills-hero">
+    <div class="skills-hero-label">Skills & Tools</div>
+    <h1>The Arsenal</h1>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-cluster">
+      <span class="skill-cluster-icon">🎯</span>
+      <div class="skill-cluster-title">Agile Leadership</div>
+      <ul class="skill-list">
+        <li>Scrum Master (PSM I Certified)</li>
+        <li>Sprint Planning & Backlog Refinement</li>
+        <li>Stakeholder Communication</li>
+        <li>Team Coaching & Mentorship</li>
+        <li>Risk & Impediment Management</li>
+        <li>Jira · Azure Boards · Confluence</li>
+      </ul>
+    </div>
+    <div class="skill-cluster">
+      <span class="skill-cluster-icon">⚡</span>
+      <div class="skill-cluster-title">Front-End</div>
+      <ul class="skill-list">
+        <li>Angular 15+ · AngularJS</li>
+        <li>TypeScript · JavaScript (ES2022+)</li>
+        <li>React (familiar)</li>
+        <li>RxJS · NgRx</li>
+        <li>HTML5 · CSS3 · Less · SCSS</li>
+        <li>Webpack · Vite · Nx Monorepo</li>
+      </ul>
+    </div>
+    <div class="skill-cluster">
+      <span class="skill-cluster-icon">🏗️</span>
+      <div class="skill-cluster-title">Back-End</div>
+      <ul class="skill-list">
+        <li>ASP.NET Core · C#</li>
+        <li>NodeJS · REST APIs</li>
+        <li>GraphQL · WebSockets</li>
+        <li>Oracle PL/SQL · MS SQL Server</li>
+        <li>MySQL · SAP B1 SDK</li>
+        <li>SOAP · CMIS</li>
+      </ul>
+    </div>
+    <div class="skill-cluster">
+      <span class="skill-cluster-icon">☁️</span>
+      <div class="skill-cluster-title">Cloud & DevOps</div>
+      <ul class="skill-list">
+        <li>Azure Microservices</li>
+        <li>Dapr Runtime & Workflows</li>
+        <li>Docker Containers</li>
+        <li>Azure DevOps Pipelines</li>
+        <li>GitHub Actions · CI/CD</li>
+        <li>GitHub · Version Control</li>
+      </ul>
+    </div>
+    <div class="skill-cluster">
+      <span class="skill-cluster-icon">🛍️</span>
+      <div class="skill-cluster-title">Shopify</div>
+      <ul class="skill-list">
+        <li>Shopify Liquid Templating</li>
+        <li>Shopify CLI · Theme Dev</li>
+        <li>Sections & Blocks</li>
+        <li>Metafields</li>
+        <li>Shopify APIs</li>
+        <li>Less CSS for Shopify</li>
+      </ul>
+    </div>
+    <div class="skill-cluster">
+      <span class="skill-cluster-icon">🤖</span>
+      <div class="skill-cluster-title">AI-Assisted Dev</div>
+      <ul class="skill-list">
+        <li>Claude Code</li>
+        <li>Claude Cowork</li>
+        <li>GitHub Copilot</li>
+        <li>Generative AI for .NET (Udemy)</li>
+        <li>IBM AI Fundamentals</li>
+        <li>Azure AI Services</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cert-strip">
+    <div class="cert-card">
+      <span class="cert-icon">🏅</span>
+      <div class="cert-name">Professional Scrum Master I (PSM I)</div>
+      <div class="cert-org">SCRUM.ORG · APRIL 2018</div>
+    </div>
+    <div class="cert-card">
+      <span class="cert-icon">🤖</span>
+      <div class="cert-name">Generative AI for .NET Developers</div>
+      <div class="cert-org">UDEMY · AZURE AI SERVICES</div>
+    </div>
+    <div class="cert-card">
+      <span class="cert-icon">🧠</span>
+      <div class="cert-name">IBM AI Fundamentals</div>
+      <div class="cert-org">IBM · 2023</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     PAGE: PROJECTS
+════════════════════════════════════════════ -->
+<div class="page" id="page-projects">
+  <div class="projects-hero">
+    <div class="projects-hero-label">Projects</div>
+    <h1>What I've Built</h1>
+  </div>
+
+  <div class="projects-body">
+
+    <div class="project-feature">
+      <div>
+        <div class="project-screen">
+          <div class="project-screen-header">
+            <div class="dot red"></div>
+            <div class="dot yellow"></div>
+            <div class="dot green"></div>
+            <div class="url-bar">catilacad.com</div>
+          </div>
+          <div class="project-screen-body" style="padding:0; overflow:hidden; min-height:300px; cursor:pointer;" onclick="window.open('https://catilacad.com','_blank')">
+            <img src="images/catilacad-screenshot.png"
+                 alt="catilacad.com Screenshot"
+                 style="width:100%; height:100%; min-height:300px; object-fit:cover; object-position:top center; display:block; transition:transform 0.4s ease;"
+                 onmouseover="this.style.transform='scale(1.03)'"
+                 onmouseout="this.style.transform='scale(1)'" />
+          </div>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="project-num">01</div>
+        <div class="project-name">catilacad.com</div>
+        <div class="project-type">Shopify Storefront · Live Project · Ongoing</div>
+        <p class="project-desc">
+          Built from scratch — no template, no shortcuts. A fully custom Shopify storefront 
+          selling digital products aimed at startup CEOs building their early operational 
+          foundations. Every line of Liquid, every CSS rule, every JavaScript interaction 
+          was hand-crafted.
+          <br><br>
+          This is my creative laboratory. It's where I apply everything I know about 
+          front-end architecture, e-commerce UX, and Shopify's ecosystem outside of 
+          a corporate setting. Deployed via Shopify CLI with GitHub version control 
+          and continuous iteration.
+        </p>
+        <div class="tag-row" style="margin-bottom:1.5rem;">
+          <span class="tag" style="border-color:rgba(192,25,44,0.35); color:rgba(236,234,242,0.6);">Shopify Liquid</span>
+          <span class="tag" style="border-color:rgba(192,25,44,0.35); color:rgba(236,234,242,0.6);">Less CSS</span>
+          <span class="tag" style="border-color:rgba(192,25,44,0.35); color:rgba(236,234,242,0.6);">JavaScript</span>
+          <span class="tag" style="border-color:rgba(192,25,44,0.35); color:rgba(236,234,242,0.6);">Claude Code</span>
+        </div>
+        <a href="https://catilacad.com" target="_blank" class="project-link">
+          🔗 Visit catilacad.com →
+        </a>
+      </div>
+    </div>
+
+    <div class="project-feature reverse">
+      <div>
+        <div class="project-screen">
+          <div class="project-screen-header">
+            <div class="dot red"></div>
+            <div class="dot yellow"></div>
+            <div class="dot green"></div>
+            <div class="url-bar">zeus.jacksoncoker.com · internal</div>
+          </div>
+          <div class="project-screen-body" style="padding:0; overflow:hidden; min-height:300px;">
+            <img src="images/zeus-screenshot.png"
+                 alt="Zeus Platform Screenshot"
+                 style="width:100%; height:100%; min-height:300px; object-fit:cover; object-position:top center; display:block; transition:transform 0.4s ease;"
+                 onmouseover="this.style.transform='scale(1.03)'"
+                 onmouseout="this.style.transform='scale(1)'" />
+          </div>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="project-num">02</div>
+        <div class="project-name">Zeus Platform</div>
+        <div class="project-type">Enterprise Angular · Jackson & Coker · 2021–Present</div>
+        <p class="project-desc">
+          The Zeus Client/Provider Management System is an enterprise Angular application 
+          serving thousands of users in the US healthcare staffing industry. As Technical 
+          Lead, I owned the component library, TypeScript standards, and the full 
+          AngularJS → Angular migration.
+          <br><br>
+          The crown jewel: the Expense Integration Module, delivered in Q4 2024 — a 
+          complex cross-system feature that I led end-to-end from UI wireframes to 
+          production deployment. It earned Employee of the Quarter.
+        </p>
+        <div class="tag-row" style="margin-bottom:1.5rem;">
+          <span class="tag" style="border-color:rgba(192,25,44,0.35); color:rgba(236,234,242,0.6);">Angular 15+</span>
+          <span class="tag" style="border-color:rgba(192,25,44,0.35); color:rgba(236,234,242,0.6);">TypeScript</span>
+          <span class="tag" style="border-color:rgba(192,25,44,0.35); color:rgba(236,234,242,0.6);">RxJS</span>
+          <span class="tag" style="border-color:rgba(192,25,44,0.35); color:rgba(236,234,242,0.6);">Azure DevOps</span>
+          <span class="tag" style="border-color:rgba(192,25,44,0.35); color:rgba(236,234,242,0.6);">Dapr</span>
+        </div>
+        <span class="project-link" style="cursor:default; border-color:#ccc; color:#999;">🔒 Internal Enterprise App</span>
+      </div>
+    </div>
+
+    <div class="project-feature">
+      <div>
+        <div class="project-screen">
+          <div class="project-screen-header">
+            <div class="dot red"></div>
+            <div class="dot yellow"></div>
+            <div class="dot green"></div>
+            <div class="url-bar">aulani.disney.go.com · Mobile Reservations</div>
+          </div>
+          <div class="project-screen-body" style="padding:0; overflow:hidden; min-height:300px;">
+            <img src="images/disney-mob-screenshot.png" 
+                 alt="Disney Aulani Mobile Reservations Screenshot"
+                 style="width:100%; height:100%; min-height:300px; object-fit:cover; object-position:top center; display:block;" />
+          </div>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="project-num">03</div>
+        <div class="project-name">Disney Aulani Mobile Reservations</div>
+        <div class="project-type">AngularJS SPA · Disney Aulani Resort · 2018</div>
+        <p class="project-desc">
+          Yes, that Disney. The Mobile Reservations (MOB) platform for Aulani — 
+          Disney's resort and spa in Ko Olina, Hawaii — was one of the most 
+          exciting and high-stakes projects of my early career. Building guest-facing 
+          SPA components and NodeJS API modules that handled room bookings, dining 
+          reservations, and activity scheduling for one of Disney's premier resorts 
+          is a different kind of pressure — the Mickey Mouse kind.
+          <br><br>
+          Shipped on time. No incidents. One of the proudest deliveries of my early 
+          career, and proof that Filipino offshore engineering teams can perform at 
+          any scale.
+        </p>
+        <div class="tag-row" style="margin-bottom:1.5rem;">
+          <span class="tag" style="border-color:rgba(192,25,44,0.35); color:rgba(236,234,242,0.6);">AngularJS</span>
+          <span class="tag" style="border-color:rgba(192,25,44,0.35); color:rgba(236,234,242,0.6);">NodeJS</span>
+          <span class="tag" style="border-color:rgba(192,25,44,0.35); color:rgba(236,234,242,0.6);">JavaScript</span>
+          <span class="tag" style="border-color:rgba(192,25,44,0.35); color:rgba(236,234,242,0.6);">REST APIs</span>
+        </div>
+        <span class="project-link" style="cursor:default; border-color:#ccc; color:#999;">🔒 Disney Internal · Aulani Resort</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     PAGE: CONTACT
+════════════════════════════════════════════ -->
+<div class="page" id="page-contact">
+  <div class="contact-wrap">
+    <div class="contact-left">
+      <div class="contact-label">Get In Touch</div>
+      <h1 class="contact-h1">Let's build something <em>great</em> together.</h1>
+      <p class="contact-desc">
+        Whether you need a Technical Scrum Master, a Senior Front-End Developer, 
+        a Shopify specialist, or just someone who's done all three — I'm available 
+        for conversations.
+      </p>
+      <div class="contact-links">
+        <a class="contact-link-item" href="mailto:mikodaray@gmail.com">
+          <div class="contact-link-icon">✉️</div>
+          <div>
+            <span class="contact-link-label">EMAIL</span>
+            <span class="contact-link-val">mikodaray@gmail.com</span>
+          </div>
+        </a>
+        <a class="contact-link-item" href="https://www.linkedin.com/in/francis-mikhail-daray" target="_blank">
+          <div class="contact-link-icon">💼</div>
+          <div>
+            <span class="contact-link-label">LINKEDIN</span>
+            <span class="contact-link-val">Francis Mikhail Daray</span>
+          </div>
+        </a>
+        <a class="contact-link-item" href="https://catilacad.com" target="_blank">
+          <div class="contact-link-icon">🛍️</div>
+          <div>
+            <span class="contact-link-label">SHOPIFY STORE</span>
+            <span class="contact-link-val">catilacad.com</span>
+          </div>
+        </a>
+        <div class="contact-link-item">
+          <div class="contact-link-icon">📍</div>
+          <div>
+            <span class="contact-link-label">LOCATION</span>
+            <span class="contact-link-val">Mandaluyong City, Philippines</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-right">
+      <div class="contact-portrait">
+        <img id="contact-photo" src="images/contact-photo.png"
+             alt="Francis Mikhail Daray" />
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+// ═══════════════════════════════════════
+// INJECT USER PHOTOS AS BASE64
+// ═══════════════════════════════════════
+// Since we can't serve local files in the browser directly,
+// we use placeholder styling and note that photos should be embedded.
+// The actual photos uploaded by the user are referenced below.
+
+// Photo data (would be base64 in a real deployment)
+// For now we use descriptive colored placeholders styled to match
+
+const photoPlaceholders = {
+  'hero-photo': { bg: '#2a3540', text: '👤 Francis Mikhail Daray', sub: 'Profile Photo' },
+  'about-photo-relaxing': { bg: '#3d4a2e', text: '🌿 Relaxing at the farm', sub: 'The hammock life' },
+  'taiwan-img': { bg: '#2e3a4a', text: '🌧️ Jiufen, Taiwan', sub: 'Rain + yellow umbrella' },
+  'team-img': { bg: '#2a2040', text: '👥 The Team, 2015', sub: 'That pink shirt era' },
+  'contact-photo': { bg: '#1a2535', text: '📸 Francis M. Daray', sub: 'mikodaray@gmail.com' }
+};
+
+// Photo placeholders disabled - using real images
+if (false) Object.entries(photoPlaceholders).forEach(([id, data]) => {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.style.display = 'none';
+  const parent = el.parentElement;
+  const ph = document.createElement('div');
+  ph.style.cssText = `
+    width:100%; height:${id === 'hero-photo' ? '420px' : id === 'contact-photo' ? '500px' : id === 'about-photo-relaxing' ? '400px' : '180px'};
+    background:${data.bg};
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    font-family:'Playfair Display',serif;
+    color:rgba(255,255,255,0.6);
+    gap:0.5rem; text-align:center; padding:1rem;
+    border-radius: ${id.includes('travel') || id === 'taiwan-img' || id === 'team-img' ? '0' : '2px'};
+  `;
+  ph.innerHTML = `<div style="font-size:2rem">${data.text}</div><div style="font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;opacity:0.5">${data.sub}</div>`;
+  parent.insertBefore(ph, el);
+});
+
+// ═══════════════════════════════════════
+// PAGE ROUTING
+// ═══════════════════════════════════════
+let currentPage = 'home';
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  currentPage = id;
+
+  // Nav state
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  const activeLink = document.querySelector(`.nav-link[onclick*="${id}"]`);
+  if (activeLink) activeLink.classList.add('active');
+
+  // Back button
+  const backBtn = document.getElementById('back-btn');
+  if (id === 'home') {
+    backBtn.classList.remove('visible');
+  } else {
+    backBtn.classList.add('visible');
+  }
+
+  window.scrollTo(0, 0);
+
+  // Trigger timeline animations
+  if (id === 'career') {
+    setTimeout(animateTimeline, 100);
+  }
+}
+
+// ═══════════════════════════════════════
+// TIMELINE SCROLL ANIMATION
+// ═══════════════════════════════════════
+function animateTimeline() {
+  const items = document.querySelectorAll('.timeline-item');
+  items.forEach((item, i) => {
+    setTimeout(() => {
+      item.classList.add('visible');
+    }, i * 150);
+  });
+}
+
+// ═══════════════════════════════════════
+// CUSTOM CURSOR
+// ═══════════════════════════════════════
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursor-ring');
+
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+  setTimeout(() => {
+    cursorRing.style.left = e.clientX + 'px';
+    cursorRing.style.top = e.clientY + 'px';
+  }, 80);
+});
+
+document.addEventListener('mousedown', () => {
+  cursor.style.width = '6px';
+  cursor.style.height = '6px';
+  cursorRing.style.width = '50px';
+  cursorRing.style.height = '50px';
+});
+document.addEventListener('mouseup', () => {
+  cursor.style.width = '12px';
+  cursor.style.height = '12px';
+  cursorRing.style.width = '36px';
+  cursorRing.style.height = '36px';
+});
+
+// ═══════════════════════════════════════
+// NAV SCROLL EFFECT
+// ═══════════════════════════════════════
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('site-nav');
+  if (window.scrollY > 50) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+});
+
+// ═══════════════════════════════════════
+// NOTE FOR PHOTOS
+// ═══════════════════════════════════════
+console.log(`
+╔══════════════════════════════════════╗
+║  FRANCIS DARAY — PORTFOLIO WEBSITE  ║
+║  To embed your actual photos,        ║
+║  replace the placeholder divs with   ║
+║  your images converted to base64.    ║
+╚══════════════════════════════════════╝
+`);
+</script>
+</body>
+</html>
